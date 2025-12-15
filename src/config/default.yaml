@@ -1,0 +1,39 @@
+dataset:
+  name: book_crossing
+  random_seed: 42
+  test_size: 0.2
+
+paths:
+  raw:
+    book_crossing_dir: data/raw/book_crossing
+    goodbooks_dir: data/raw/goodbooks
+    demographics_dir: data/raw/demographics
+  processed_dir: data/processed
+  artifacts_dir: artifacts
+
+preprocessing:
+  min_user_ratings: 3
+  min_item_ratings: 2
+  age_min: 5
+  age_max: 100
+  year_min: 1800
+  year_max: 2025
+  tfidf:
+    max_features: 5000
+    ngram_range: [1, 2]
+
+models:
+  cf_knn:
+    k: 50
+    similarity: cosine
+  cf_mf:
+    n_factors: 50
+    n_epochs: 20
+    lr_all: 0.005
+    reg_all: 0.02
+  demographic:
+    k_clusters: 8
+  hybrid:
+    alpha: 0.5
+    beta: 0.35
+    gamma: 0.15
